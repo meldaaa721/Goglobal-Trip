@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GoGlobal Trip✈️</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .btn-pesan {
+      background-color: #0077cc;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-pesan:hover {
+      background-color: #005fa3;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>GoGlobal Trip✈️</h1>
+    <p>Memberi kesan bahwa pengguna bisa pergi ke mana pun di dunia.</p>
+  </header>
+
+  <section class="search">
+    <input type="text" id="searchInput" placeholder="Cari destinasi wisata..." onkeyup="filterCards()" />
+  </section>
+
+  <section class="container" id="destinationContainer">
+
+    <!-- Kartu Destinasi -->
+    <div class="card">
+      <img src="img/singapore.webp" alt="Singapore" />
+      <h3>Singapore</h3>
+      <p>Negara kota modern dengan destinasi ikonik seperti Marina Bay Sands, Gardens by the Bay, dan Sentosa Island.</p>
+      <span>Mulai dari Rp 3.000.000</span>
+      <ul>
+        <li><strong>Biaya Termasuk:</strong> Tiket pesawat PP, penginapan 2 malam, tur kota</li>
+        <li><strong>Belum Termasuk:</strong> Makan pribadi, visa jika diperlukan</li>
+      </ul>
+      <button class="btn-pesan" data-destination="Singapore">Pesan Sekarang</button>
+    </div>
+
+    
+
+    
+
+    <!-- Tambahkan destinasi lain sesuai kebutuhan -->
+
+  </section>
+
+  <footer>
+    <section id="booking" style="background:#fff; padding: 40px 20px; max-width: 600px; margin: 20px auto; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+      <h2 style="text-align:center; color:#0077cc; margin-bottom: 1rem;">Pesan Tiket Tour</h2>
+      <form id="bookingForm">
+        <label for="name" style="display:block; margin-bottom: 0.3rem; font-weight:600;">Nama Lengkap</label>
+        <input type="text" id="name" name="name" required style="width: 100%; padding: 10px; margin-bottom: 1rem; border: 1.5px solid #0077cc; border-radius: 6px; font-size: 1rem;">
+
+        <label for="email" style="display:block; margin-bottom: 0.3rem; font-weight:600;">Email</label>
+        <input type="email" id="email" name="email" required style="width: 100%; padding: 10px; margin-bottom: 1rem; border: 1.5px solid #0077cc; border-radius: 6px; font-size: 1rem;">
+
+        <label for="phone" style="display:block; margin-bottom: 0.3rem; font-weight:600;">No. Telepon</label>
+        <input type="tel" id="phone" name="phone" required style="width: 100%; padding: 10px; margin-bottom: 1rem; border: 1.5px solid #0077cc; border-radius: 6px; font-size: 1rem;">
+
+        <label for="destination" style="display:block; margin-bottom: 0.3rem; font-weight:600;">Destinasi</label>
+        <select id="destination" name="destination" required style="width: 100%; padding: 10px; margin-bottom: 1rem; border: 1.5px solid #0077cc; border-radius: 6px; font-size: 1rem;">
+          <option value="">Pilih Destinasi</option>
+          <option value="Singapore">Singapore</option>
+          <option value="Jepang">Jepang</option>
+          <option value="Korea Selatan">Korea Selatan</option>
+          <option value="Switzerland">Switzerland</option>
+          <option value="Italia">Italia</option>
+          <option value="Prancis">Prancis</option>
+          <option value="Thailand">Thailand</option>
+        </select>
+
+        <label for="date" style="display:block; margin-bottom: 0.3rem; font-weight:600;">Tanggal Keberangkatan</label>
+        <input type="date" id="date" name="date" required style="width: 100%; padding: 10px; margin-bottom: 1rem; border: 1.5px solid #0077cc; border-radius: 6px; font-size: 1rem;">
+
+        <button type="submit" style="background:#0077cc; color:#fff; padding: 12px 20px; border:none; border-radius: 8px; font-weight:700; cursor:pointer; font-size: 1.1rem; transition: background 0.3s ease;">Pesan Sekarang</button>
+      </form>
+    </section>
+  </footer>
+
+  <script>
+    // Filter destinasi
+    function filterCards() {
+      const input = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.container .card');
+
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(input) ? '' : 'none';
+      });
+    }
+
+    // Saat tombol "Pesan Sekarang" diklik, isi otomatis dropdown destinasi
+    document.addEventListener("DOMContentLoaded", function () {
+      const buttons = document.querySelectorAll(".btn-pesan");
+      const destinationSelect = document.getElementById("destination");
+
+      buttons.forEach(button => {
+        button.addEventListener("click", () => {
+          const selectedDestination = button.getAttribute("data-destination");
+          if (destinationSelect) {
+            destinationSelect.value = selectedDestination;
+            destinationSelect.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
+
+      // Validasi & submit form
+      const bookingForm = document.getElementById("bookingForm");
+      bookingForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const destination = document.getElementById('destination').value;
+        const date = document.getElementById('date').value;
+
+        if (!name || !email || !phone || !destination || !date) {
+          alert('Mohon lengkapi semua data sebelum memesan.');
+          return;
+        }
+
+       
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+          alert('Email tidak valid. Harap masukkan email yang benar.');
+          return;
+        }
+
+        // Jika semua valid, tampilkan konfirmasi
+        alert(`Terima kasih, ${name}!\nPesanan Anda untuk destinasi ${destination} pada tanggal ${date} telah diterima.\nKami akan menghubungi Anda melalui email: ${email}.`);
+
+        // Reset form setelah submit
+        bookingForm.reset();
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GoGlobal Trip</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+
+</head>
+<body>
+
+    <header>
+        <h1>GoGlobal Trip✈️</h1>
+        <p>Memberi kesan bahwa pengguna bisa pergi ke mana pun di dunia.</p>
+    </header>
+    <div class="about-link">
+    <a href="about.html" id="aboutBtn">About Us</a>
+    </div>
+
+    <section class="search">
+        <input type="text" id="searchInput" placeholder="Cari destinasi wisata..." onkeyup="filterCards()" />
+    </section>
+
+    <section class="container" id="destinationContainer">
+
+        <div class="card">
+            <img src="img/singapore.webp" alt="Singapore" />
+            <h3>Singapore</h3>
+            <p>Negara kota modern dengan destinasi ikonik seperti Marina Bay Sands, Gardens by the Bay, dan Sentosa Island.</p>
+            <span>Mulai dari Rp 3.000.000</span>
+            <a href="singapura.html" class="btn-pesan" data-destination="Singapore">Pesan Sekarang</a>
+            <ul>
+                <li><strong>Biaya Termasuk:</strong> Tiket pesawat PP, penginapan 2 malam, tur kota</li>
+                <li><strong>Belum Termasuk:</strong> Makan pribadi, visa jika diperlukan</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <img src="img/jepang.jpg" alt="Jepang" />
+            <h3>Jepang</h3>
+            <p>Negara dengan kombinasi budaya tradisional dan teknologi tinggi, terkenal dengan Gunung Fuji, Tokyo, dan sakura.</p>
+            <span>Mulai dari Rp 8.000.000</span>
+            <a href="jepang.html" class="btn-pesan" data-destination="Jepang">Pesan Sekarang</a>
+            <ul>
+                <li><strong>Biaya Termasuk:</strong> Tiket PP, hotel 3 malam, transportasi lokal JR Pass</li>
+                <li><strong>Belum Termasuk:</strong> Visa, makan malam</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <img src="img/korea.jpg" alt="Korea Selatan" />
+            <h3>Korea Selatan</h3>
+            <p>Tujuan populer untuk K-Pop, makanan jalanan, istana bersejarah, dan belanja di Myeongdong.</p>
+            <span>Mulai dari Rp 10.000.000</span>
+            <a href="korea.html" class="btn-pesan" data-destination="Korea Selatan">Pesan Sekarang</a>
+            <ul>
+                <li><strong>Biaya Termasuk:</strong> Tiket pesawat, hotel 3 hari 2 malam, city tour Seoul</li>
+                <li><strong>Belum Termasuk:</strong> Visa Korea, pengeluaran pribadi</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <img src="img/Switzerland.webp" alt="Switzerland" />
+            <h3>Switzerland</h3>
+            <p>Negara dengan pemandangan pegunungan Alpen yang memukau dan danau jernih, cocok untuk pecinta alam dan salju.</p>
+            <span>Mulai dari Rp 20.000.000</span>
+            <a href="switzerland.html" class="btn-pesan" data-destination="Switzerland">Pesan Sekarang</a>
+            <ul>
+                <li><strong>Biaya Termasuk:</strong> Transportasi lokal, tiket masuk area wisata</li>
+                <li><strong>Belum Termasuk:</strong> Tiket pesawat, akomodasi</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <img src="img/italy.jpg" alt="Italia" />
+            <h3>Italia</h3>
+            <p>Negara dengan warisan budaya dan sejarah Romawi, terkenal dengan Colosseum, Venice, dan kuliner lezat.</p>
+            <span>Mulai dari Rp 15.000.000</span>
+            <a href="italy.html" class="btn-pesan" data-destination="Italia">Pesan Sekarang</a>
+            <ul>
+                <li><strong>Biaya Termasuk:</strong> Tiket museum, pemandu wisata lokal</li>
+                <li><strong>Belum Termasuk:</strong> Akomodasi, penerbangan</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <img src="img/prancis.jpg" alt="Prancis" />
+            <h3>Prancis</h3>
+            <p>Negara romantis dengan ikon Menara Eiffel, museum Louvre, dan kota seni Paris.</p>
+            <span>Mulai dari Rp 8.200.000</span>
+            <a href="prancis.html" class="btn-pesan" data-destination="Prancis">Pesan Sekarang</a>
+            <ul>
+                <li><strong>Biaya Termasuk:</strong> Tiket lokal, city tour Paris</li>
+                <li><strong>Belum Termasuk:</strong> Visa Schengen, makan malam</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <img src="img/thailand.jpg" alt="Thailand" />
+            <h3>Thailand</h3>
+            <p>Negara dengan pantai eksotis, budaya Buddha, dan street food terkenal seperti Pad Thai dan Mango Sticky Rice.</p>
+            <span>Mulai dari Rp 6.200.000</span>
+            <a href="thailand.html" class="btn-pesan" data-destination="Thailand">Pesan Sekarang</a>
+            <ul>
+                <li><strong>Biaya Termasuk:</strong> Penginapan 2 malam, tiket wisata lokal</li>
+                <li><strong>Belum Termasuk:</strong> Tiket pesawat, makan siang</li>
+            </ul>
+        </div>
+
+    </section>
+
+</body>
+</html>
